@@ -23,6 +23,7 @@ export const router = createBrowserRouter([
               {
                 ErrorBoundary: RouteError,
                 children: [
+                  { index: true, lazy: async () => ({ Component: (await import('../pages/Overview')).OverviewPage }) },
                   { path: '*', Component: NotFoundPage },
                 ],
               },

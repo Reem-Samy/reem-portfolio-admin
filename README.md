@@ -19,6 +19,16 @@ Fill `.env.local` with the Supabase project URL and publishable key. Sign in wit
 | `npm run dev` | Development server on port 5180 |
 | `npm run check` | Lint, type check and production build |
 | `npm run build` | Production build in `dist/` |
+| `npm run package` | Checks, build and `release/reem-portfolio-admin.zip` for Hostinger |
+
+## Documentation
+
+- [Technical documentation](docs/technical.md)
+- [Entity relationship diagram](docs/erd.pdf) ([PNG](docs/erd.png), [SVG](docs/erd.svg), [Mermaid](docs/erd.mmd))
+- [Data dictionary](docs/data-dictionary.md)
+- [CRUD matrix](docs/crud-matrix.md)
+- [Testing](docs/testing.md)
+- [Deployment](docs/deployment.md)
 
 ## Security
 

@@ -1,0 +1,257 @@
+erDiagram
+  auth_users ||--o| admin_profiles : "is (id)"
+  admin_profiles |o--o{ projects : "manages (managed_by)"
+  admin_profiles |o--o{ projects : "last updated (updated_by)"
+  admin_profiles |o--o{ admin_activity : "performs (admin_id)"
+  categories |o--o{ projects : "groups (category_id)"
+  projects ||--o{ project_images : "has (project_id)"
+  projects ||--o| project_case_studies : "explained by (project_id)"
+  projects ||--o{ project_tools : "uses (project_id)"
+  tools ||--o{ project_tools : "used in (tool_id)"
+  tools ||--o{ skill_tools : "supports (tool_id)"
+  skills ||--o{ skill_tools : "needs (skill_id)"
+  services |o--o{ contact_messages : "asked about (service_id)"
+  faq_categories ||--o{ faqs : "contains (category_id)"
+  site_profile ||--o{ social_links : "lists (profile_id)"
+  auth_users {
+    uuid id PK
+    varchar email
+  }
+  admin_profiles {
+    uuid id PK, FK
+    varchar full_name
+    varchar role
+    timestamptz created_at
+  }
+  admin_activity {
+    bigint id PK
+    uuid admin_id FK
+    text action
+    text entity
+    text entity_id
+    text label
+    timestamptz created_at
+  }
+  categories {
+    bigint category_id PK
+    varchar name UK
+    varchar slug UK
+    text description
+    text image_url
+    varchar icon_code
+    timestamptz created_at
+    boolean is_visible
+    integer sort_order
+  }
+  projects {
+    bigint id PK
+    timestamptz created_at
+    text title
+    text image
+    bigint category_id FK
+    text slug UK
+    text short_description
+    text description
+    text project_type
+    text objectives
+    text target_audience
+    text project_role
+    text contributions
+    text outcomes
+    text deliverables
+    date project_date
+    text duration
+    text thumbnail_url
+    text live_url
+    text behance_url
+    text github_url
+    text status
+    boolean is_featured
+    timestamptz updated_at
+    integer sort_order
+    uuid managed_by FK
+    uuid updated_by FK
+  }
+  project_images {
+    bigint image_id PK
+    bigint project_id FK
+    text image_url
+    varchar alt_text
+    integer sort_order
+    timestamptz created_at
+  }
+  project_case_studies {
+    bigint id PK
+    bigint project_id FK, UK
+    text problem
+    text research
+    text goals
+    jsonb personas
+    text user_flow
+    text wireframes
+    text visual_identity
+    text final_design
+    text learnings
+    timestamptz created_at
+    timestamptz updated_at
+    text_array edited_fields
+  }
+  project_tools {
+    bigint project_id PK, FK
+    bigint tool_id PK, FK
+  }
+  tools {
+    bigint tool_id PK
+    varchar name UK
+    varchar tool_type
+    varchar icon_code
+    text icon_url
+    timestamptz created_at
+    integer sort_order
+    text description
+  }
+  skill_tools {
+    bigint skill_id PK, FK
+    bigint tool_id PK, FK
+    boolean is_primary
+  }
+  skills {
+    bigint id PK
+    varchar name UK
+    text description
+    integer proficiency
+    text icon_url
+    integer sort_order
+    timestamptz created_at
+    text section
+    text page_title
+    text summary
+    text art_key
+    jsonb page_items
+    boolean show_on_about
+    boolean show_on_page
+    integer page_order
+  }
+  services {
+    bigint id PK
+    varchar title
+    text description
+    text icon_url
+    jsonb deliverables
+    integer sort_order
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  contact_messages {
+    bigint message_id PK
+    varchar sender_name
+    varchar sender_email
+    varchar project_type
+    text message
+    varchar status
+    timestamptz created_at
+    bigint service_id FK
+  }
+  faq_categories {
+    bigint id PK
+    varchar slug UK
+    varchar title
+    text icon
+    integer sort_order
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  faqs {
+    bigint id PK
+    bigint category_id FK
+    text question
+    text answer
+    integer sort_order
+    boolean is_published
+    boolean show_on_contact
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  site_profile {
+    bigint id PK
+    varchar full_name
+    varchar professional_title
+    text short_bio
+    text bio
+    text profile_image_url
+    text logo_url
+    text cv_url
+    varchar email
+    varchar phone
+    varchar location
+    integer years_experience
+    integer projects_completed
+    integer happy_clients
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  social_links {
+    bigint id PK
+    bigint profile_id FK
+    varchar platform
+    text url
+    varchar icon_code
+    integer sort_order
+    timestamptz created_at
+    boolean is_visible
+  }
+  site_content {
+    bigint id PK
+    varchar page_key
+    varchar section_key
+    text title
+    text body
+    text media_url
+    integer sort_order
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  certifications {
+    bigint id PK
+    varchar title
+    varchar issuer
+    text description
+    date issue_date
+    text certificate_url
+    text image_url
+    integer sort_order
+    timestamptz created_at
+    text logo_key
+  }
+  timeline_entries {
+    bigint id PK
+    varchar entry_type
+    varchar title
+    varchar organization
+    text description
+    date start_date
+    date end_date
+    boolean is_current
+    text icon_url
+    integer sort_order
+    timestamptz created_at
+    boolean show_on_about
+    boolean show_on_resume
+    text period_label
+    text marker
+    text resume_title
+    text resume_organization
+    text resume_period_label
+  }
+  process_steps {
+    bigint id PK
+    varchar title
+    text description
+    integer step_number UK
+    text icon_url
+    text image_url
+    timestamptz created_at
+    text section
+    jsonb tags
+    text icon_path
+  }

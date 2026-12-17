@@ -3,7 +3,7 @@ import type { FieldDef } from './fields'
 
 export const BASIC_FIELDS: FieldDef[] = [
   { name: 'title', label: 'Project title', type: 'text', required: true, max: 120 },
-  { name: 'slug', label: 'Slug', type: 'text', required: true, max: 80, hint: 'The web address: reem-samy.com/projects/your-slug' },
+  { name: 'slug', label: 'Slug', type: 'text', required: true, max: 80, hint: 'The web address: reem-samy.com/projects/your-slug. Changing it later breaks old links and detaches artwork built into the website.' },
   { name: 'short_description', label: 'Short description', type: 'textarea', max: 300, hint: 'One or two sentences shown on cards.' },
   { name: 'description', label: 'Full description', type: 'textarea', max: 5000 },
 ]

@@ -41,13 +41,19 @@ const shape = (row: Content) =>
     ] satisfies FieldDef[],
   }
 
+const TAB_ONLY = ['resume']
+
+const fieldsFor = (row: Content) => shape(row).fields.filter((field) => !(row.section_key === 'hero' && TAB_ONLY.includes(row.page_key) && field.name === 'body'))
+
+const editable = (row: Content) => !(row.page_key === 'home' && row.section_key === 'hero')
+
 const pageName = (key: string) => key.replace(/-/g, ' ').replace(/^\w/, (letter) => letter.toUpperCase())
 
 export function ContentPage() {
   const { data, error, loading, reload } = useLoad(() => list<Content>('site_content', ['sort_order', 'id']))
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState<Content | null>(null)
-  const found = (data ?? []).filter((row) => `${row.page_key} ${row.title ?? ''} ${row.body ?? ''}`.toLowerCase().includes(query.toLowerCase()))
+  const found = (data ?? []).filter(editable).filter((row) => `${row.page_key} ${row.title ?? ''} ${row.body ?? ''}`.toLowerCase().includes(query.toLowerCase()))
   const groups = [...new Set(found.map((row) => row.page_key))]
 
   return (
@@ -70,7 +76,7 @@ export function ContentPage() {
                   <li key={row.id}>
                     <span className="content-text">
                       <small>{shape(row).name}</small>
-                      {row.body}
+                      {TAB_ONLY.includes(row.page_key) && row.section_key === 'hero' ? row.title : row.body}
                     </span>
                     <Button variant="ghost" size="sm" icon="edit" onClick={() => setEditing(row)} aria-label={`Edit ${shape(row).name} of ${pageName(page)}`}>
                       Edit
@@ -84,11 +90,11 @@ export function ContentPage() {
       {editing && (
         <EditorDrawer
           title={`${pageName(editing.page_key)}: ${shape(editing).name}`}
-          fields={shape(editing).fields}
-          initial={toValues(shape(editing).fields, editing)}
+          fields={fieldsFor(editing)}
+          initial={toValues(fieldsFor(editing), editing)}
           success="Content saved."
           onSave={async (values) => {
-            await updateRow('site_content', 'id', editing.id, fromValues(shape(editing).fields, values))
+            await updateRow('site_content', 'id', editing.id, fromValues(fieldsFor(editing), values))
             reload()
           }}
           onClose={() => setEditing(null)}

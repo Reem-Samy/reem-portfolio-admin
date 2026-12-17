@@ -1,35 +1,24 @@
-# ------------------------------------------------------------
-# Reem Portfolio Admin — Git ignore rules
-# Keeps secrets, local tooling, and generated output out of the
-# public repository.
-# ------------------------------------------------------------
-
-# Dependencies
 node_modules/
 
-# Build output
 dist/
 dist-ssr/
+release/
 build/
 *.tsbuildinfo
 
-# Environment files (secrets). Only the empty template is tracked.
 .env
 .env.*
 !.env.example
 *.local
 
-# Supabase CLI local state (if the CLI is ever used locally)
 supabase/.temp/
 supabase/.branches/
 
-# Testing and tooling artifacts
 coverage/
 playwright-report/
 test-results/
 .eslintcache
 
-# Logs
 logs/
 *.log
 npm-debug.log*
@@ -37,7 +26,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Editor and OS files
 .vscode/*
 !.vscode/extensions.json
 .idea/

@@ -24,6 +24,10 @@ export const router = createBrowserRouter([
                 ErrorBoundary: RouteError,
                 children: [
                   { index: true, lazy: async () => ({ Component: (await import('../pages/Overview')).OverviewPage }) },
+                  { path: 'projects', lazy: async () => ({ Component: (await import('../pages/Projects')).ProjectsPage }) },
+                  { path: 'projects/new', lazy: async () => ({ Component: (await import('../pages/ProjectForm')).ProjectFormPage }) },
+                  { path: 'projects/:id', lazy: async () => ({ Component: (await import('../pages/ProjectPreview')).ProjectPreviewPage }) },
+                  { path: 'projects/:id/edit', lazy: async () => ({ Component: (await import('../pages/ProjectForm')).ProjectFormPage }) },
                   { path: '*', Component: NotFoundPage },
                 ],
               },

@@ -11,7 +11,7 @@ interface Wrap {
 
 export function FieldShell({ label, hint, error, required, wide, id, children }: Wrap & { id: string; children: ReactNode }) {
   return (
-    <div className="field" data-wide={wide || undefined} data-invalid={error ? true : undefined}>
+    <div className="field" data-wide={wide || undefined}>
       <label htmlFor={id}>
         {label}
         {required && <span className="accent"> *</span>}
@@ -89,7 +89,7 @@ export function Switch({ label, checked, onChange, hint }: { label: string; chec
   )
 }
 
-export function Chips<T extends string | number>({ label, options, selected, onChange, hint }: { label: string; options: { value: T; label: string }[]; selected: T[]; onChange: (next: T[]) => void; hint?: string }) {
+export function Chips<T extends string | number>({ label, options, selected, onChange, hint, error }: { label: string; options: { value: T; label: string }[]; selected: T[]; onChange: (next: T[]) => void; hint?: string; error?: string }) {
   return (
     <fieldset className="field" data-wide>
       <legend>{label}</legend>
@@ -105,7 +105,7 @@ export function Chips<T extends string | number>({ label, options, selected, onC
         })}
         {options.length === 0 && <p className="field-hint">Nothing to choose from yet.</p>}
       </div>
-      {hint && <p className="field-hint">{hint}</p>}
+      {error ? <p className="field-error" role="alert">{error}</p> : hint && <p className="field-hint">{hint}</p>}
     </fieldset>
   )
 }

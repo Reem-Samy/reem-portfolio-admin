@@ -29,7 +29,14 @@ export function FieldSet({ fields, values, errors, onChange }: FieldSetProps) {
                 hint={field.hint}
                 options={field.options ?? []}
                 selected={((value as unknown[]) ?? []).map(text)}
-                onChange={(next) => onChange(field.name, next)}
+                error={errors[field.name]}
+                onChange={(next) => {
+                  onChange(field.name, next)
+                  if (field.exclusiveWith) {
+                    const other = ((values[field.exclusiveWith] as unknown[]) ?? []).map(text)
+                    if (other.some((item) => next.includes(item))) onChange(field.exclusiveWith, other.filter((item) => !next.includes(item)))
+                  }
+                }}
               />
             )
           case 'file':

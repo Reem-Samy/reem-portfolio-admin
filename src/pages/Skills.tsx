@@ -2,7 +2,8 @@ import { Collection } from '../features/Collection'
 import { fromLines, fromValues, toValues, type FieldDef } from '../features/fields'
 import { deleteRow, list, rpc } from '../lib/api'
 import { ART_OPTIONS } from '../lib/brands'
-import { orNull, text } from '../lib/format'
+import { validateSkill, validateToolLinks } from '../lib/skillRules'
+import { orNull } from '../lib/format'
 import type { Row, Tool } from '../lib/types'
 import { useLoad } from '../lib/useLoad'
 import { Badge } from '../ui/Feedback'
@@ -53,8 +54,8 @@ export function SkillsPage() {
   ]
   const fields: FieldDef[] = [
     ...stored,
-    { name: 'primary', label: 'Main tools', type: 'chips', options: toolOptions, show: core },
-    { name: 'secondary', label: 'Supporting tools', type: 'chips', options: toolOptions, show: core },
+    { name: 'primary', label: 'Main tools', type: 'chips', options: toolOptions, show: core, exclusiveWith: 'secondary' },
+    { name: 'secondary', label: 'Supporting tools', type: 'chips', options: toolOptions, show: core, exclusiveWith: 'primary' },
   ]
 
   return (
@@ -102,12 +103,7 @@ export function SkillsPage() {
         primary: row ? linked(row, true).map((link) => String(link.tool_id)) : [],
         secondary: row ? linked(row, false).map((link) => String(link.tool_id)) : [],
       })}
-      validate={(values, row): Record<string, string> => {
-        const errors: Record<string, string> = {}
-        if (data?.skills.some((skill) => skill.id !== row?.id && skill.name.toLowerCase() === text(values.name).trim().toLowerCase())) errors.name = 'This skill already exists.'
-        if ((values.primary as string[]).some((id) => (values.secondary as string[]).includes(id))) errors.name = 'A tool cannot be both main and supporting.'
-        return errors
-      }}
+      validate={(values, row) => ({ ...validateSkill(values, row, data?.skills), ...validateToolLinks(values) })}
       save={async (values, row) => {
         const items = fromLines(values.page_items)
         await rpc('save_skill', {

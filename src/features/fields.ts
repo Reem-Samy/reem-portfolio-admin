@@ -18,6 +18,7 @@ export interface FieldDef {
   accept?: string
   folder?: string
   show?: (values: Row) => boolean
+  exclusiveWith?: string
 }
 
 export type Errors = Record<string, string>
